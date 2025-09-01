@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Recuperar Contraseña</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <div class="blur-panel-horizontal">
+      <div class="recovery-card">
+        <div class="logo-space" style="text-align:center; margin-bottom: 24px;">
+          <img id="EscudoEJCLogin" src="\Sources\logoEscudo.png" alt="Ejercito Nacional de Colombia">
+        </div>
+        <h1>Código Autenticación 2FA</h1>
+        
+        <form id="codeForm" action="#" method="post" autocomplete="off">
+          <p id="correoLabel" style="display:block; margin-bottom:10px;">
+            Ingrese el código de seguridad que llegó a su correo electrónico.
+            <span id="countdownTimer" style="font-weight: bold; color: #007bff;"></span>
+          </p>
+          <b id="mssError" style="color: red; display: block; margin-bottom: 10px;"></b>
+          <!-- Grupo de inputs para el código -->
+          <div id="code-group" style="display:flex; gap:8px; justify-content:center; margin-bottom:18px;">
+            <input type="text" pattern="[A-Za-z0-9]" maxlength="1" class="code-input" autocomplete="one-time-code" required id="code1" name="code1" aria-label="Carácter 1 del código"/>
+            <input type="text" pattern="[A-Za-z0-9]" maxlength="1" class="code-input" autocomplete="one-time-code" required id="code2" name="code2" aria-label="Dígito 2 del código"/>
+            <input type="text" pattern="[A-Za-z0-9]" maxlength="1" class="code-input" autocomplete="one-time-code" required id="code3" name="code3" aria-label="Dígito 3 del código"/>
+            <input type="text" pattern="[A-Za-z0-9]" maxlength="1" class="code-input" autocomplete="one-time-code" required id="code4" name="code4" aria-label="Dígito 4 del código"/>
+            <input type="text" pattern="[A-Za-z0-9]" maxlength="1" class="code-input" autocomplete="one-time-code" required id="code5" name="code5" aria-label="Dígito 5 del código"/>
+            <input type="text" pattern="[A-Za-z0-9]" maxlength="1" class="code-input" autocomplete="one-time-code" required id="code6" name="code6" aria-label="Dígito 6 del código"/>
+            <input type="text" pattern="[A-Za-z0-9]" maxlength="1" class="code-input" autocomplete="one-time-code" required id="code7" name="code7" aria-label="Dígito 7 del código"/>
+            <input type="text" pattern="[A-Za-z0-9]" maxlength="1" class="code-input" autocomplete="one-time-code" required id="code8" name="code8" aria-label="Dígito 8 del código"/>
+            <input type="hidden" id="code" name="code" required/>
+          </div>
+          <div class="actions" style="display: flex; flex-direction: column; gap: 12px; align-items: center;">
+            <div style="display: flex; gap: 8px; justify-content: center;">
+              <button id="resendCode" class="button" type="button" disabledstyle="width: 220px">Reenviar código</button>
+              <button id="sendCode" class="button" type="submit" style="width: 220px">Validar código</button>
+            </div>
+            <button id="returnToLogin" class="button" type="button" style="width: 410px">Volver al inicio de sesión</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <img id="logoGov" src="\Sources\logoGOV.png" alt="Ejercito Nacional de Colombia"/>
+    <p id="TextFooter">&copy; 2025 Realizado por Kimberly Rincon & Cesar Diaz. Todos los derechos reservados.</p>    
+  </footer>
+
+  <!-- Modal de carga para validación -->
+  <div id="modalRecuperar" class="modal">
+    <div class="modal-content" id="modalContent">
+      <div id="cargandoRecuperar" style="text-align:center; padding: 40px 0;">
+        <img src="/Sources/CargaEscudo.gif" alt="Cargando..." style="height:150px;">
+        <div style="margin-top:16px; font-size:1.1rem; color: black">Validando código...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de carga para reenviar código -->
+  <div id="modalResend" class="modal">
+    <div class="modal-content" id="modalContentResend">
+      <div id="cargandoResend" style="text-align:center; padding: 40px 0;">
+        <img src="/Sources/CargaEscudo.gif" alt="Cargando..." style="height:150px;">
+        <div style="margin-top:16px; font-size:1.1rem; color: black">Reenviando código...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de carga para volver al login -->
+  <div id="modalReturn" class="modal">
+    <div class="modal-content" id="modalContentReturn">
+      <div id="cargandoReturn" style="text-align:center; padding: 40px 0;">
+        <img src="/Sources/CargaEscudo.gif" alt="Cargando..." style="height:150px;">
+        <div style="margin-top:16px; font-size:1.1rem; color: black">Volviendo al menú...</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

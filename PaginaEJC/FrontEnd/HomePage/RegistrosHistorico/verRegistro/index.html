@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Detalle del Registro</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="header-title"></h1>
+            <div class="user-actions">
+                <button class="btn logout-btn" id="btnClose" onclick="logout()">Cerrar Sesión</button>
+            </div>
+        </header>
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="user-profile" onclick="openProfileModal()">
+                <div class="user-avatar">
+                    <img src="/Sources/perfilMilitar.jpeg" alt="Avatar de Usuario" />
+                </div>
+                <div id="nombreUsuario">
+                    <span>(Grado)<br></span>
+                    <span>Apellido 1 Apellido 2 <br>
+                    Nombre 1 Nombre 2</span>
+                </div>     
+            </div>
+            <nav class="nav-menu" onmouseleave="disableHome()">
+                <div class="nav-item " id="home" onclick="window.location.href='/FrontEnd/HomePage/Dashboard/index.html'">
+                    <img src="/Sources/iconHome.png" alt="Icono de Inicio" style="width: 16px ;"/>
+                    <span>Inicio</span>
+                </div>
+                <div class="nav-item" id="registro" onclick="enableHome()">
+                    <img src="/Sources/iconRegistro.png" alt="Icono de Inicio" style="width: 16px;" />
+                    <span>Control de Acceso</span>
+                </div>
+                
+                <div id="divSubmenu" style="display: none;">
+                    <div class="nav-item" id="ingreso" onclick="redirection()">
+                        <img src="/Sources/iconIngreso.png" alt="Icono de Inicio" style="width: 16px; display: none;margin-left: 20px;" />
+                        <span>Ingreso</span>
+                    </div>
+                    <div class="nav-item" id="salida" onclick="redirection()">
+                        <img src="/Sources/iconSalida.png" alt="Icono de Inicio" style="width: 16px; display: none;margin-left: 20px;" />
+                        <span>Salida</span>
+                    </div>
+                </div>
+                <div class="nav-item" id="Usuarios" onclick="window.location.href='/FrontEnd/HomePage/Usuarios/index.html'">
+                    <img src="/Sources/iconUsuarios.png" alt="Icono de Inicio" style="width: 16px;"/>
+                    <span>Usuarios</span>
+                </div>
+                 
+                <div class="nav-item" id="Usuarios" onclick="window.location.href='/FrontEnd/HomePage/RegistrosHistorico/index.html'">
+                    <img src="/Sources/iconHistorico.png" alt="Icono de Inicio" style="width: 16px"/>
+                    <span>Historico</span>
+                </div>
+            </nav>
+        </aside>
+        <!-- Main Content -->
+
+
+
+
+
+
+
+
+
+
+
+        <main class="main-content">
+            <div class="contenedorRegistro">
+            <div>
+                <h1 style="margin-bottom: 16px;">
+                    Detalle del Registro
+                </h1>
+            </div>
+            <div class="detalle-container form-ingreso-grid" style="display: flex; flex-direction: row;columns: 2; gap:10px">
+                <!-- COLUMNA IZQUIERDA -->
+                <div class="form-fields">
+                    <!-- Bloque con Cédula + foto -->
+                    <div class="cedula-bloque">
+                        <!-- Datos básicos -->
+                        <div class="cedula-datos">
+                            <div class="form-group">
+                                <label for="detalle-fecha">Fecha y Hora</label>
+                                <span id="detalle-fecha"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="detalle-cedula">Cédula</label>
+                                <span id="detalle-cedula"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="detalle-apellidos">Apellidos</label>
+                                <span id="detalle-apellidos"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="detalle-nombres">Nombres</label>
+                                <span id="detalle-nombres"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Otros campos -->
+                    <div class="form-group">
+                        <label for="detalle-grado">Grado</label>
+                        <span id="detalle-grado"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="detalle-brigada">Brigada</label>
+                        <span id="detalle-brigada"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="detalle-unidad">Unidad Asignada</label>
+                        <span id="detalle-unidad"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="detalle-area">Área de Visita</label>
+                        <span id="detalle-area"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="detalle-proposito">Propósito de Salida</label>
+                        <span id="detalle-proposito"></span>
+                    </div>
+                </div>
+                <!-- COLUMNA DERECHA -->
+                <div class="camera-container" style="display:flex; width: 100%; ">
+                    <img id="detalle-foto" alt="Foto registro" />
+                </div>
+            </div>
+
+
+            </div>
+        </main>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </div>
+    <div class="modal-profile" id="profileModal">
+        <div class="modal-content-profile">     
+            <div class="modal-body-profile" style="display: flex; gap: 2rem;">      
+        <!--  Sección de foto de perfil -->
+                <div class="profile-photo">
+                    <img src="/Sources/perfilMilitar.jpeg" alt="Foto de perfil"/>
+                    <label for="uploadPhoto">
+                        <span>(Grado)<br></span> 
+                        APELLIDO1 APELLIDO2 <br>
+                        NOMBRE1 NOMBRE2 <br>
+                    </label>
+                </div>
+                <div class="profile-info" >
+                    <div class="insignias" style="display:flex; justify-content:start;gap:5px;padding-right:20px;">
+                        <div id="imgBrigada">
+                            <img src="/Sources//Brigadas/Primera_Brigada.png" alt="Brigada">
+                        </div>
+                        <div id="imgRango">
+                            <img src="/Sources//Rangos/General.png" alt="Rango">
+                        </div>
+                    </div>
+                    <div id="infoPersonal" style="display:flex; flex-direction: column; gap: 5px;">
+                        <div class="info-group">
+                        <span class="info-label">Brigada</span>
+                        <div class="info-value">Nombre Brigada</div>
+                    </div>
+                    <div class="info-group">
+                        <span class="info-label">Unidad</span>
+                        <div class="info-value">Nombre unidad</div>
+                    </div>  
+                    <div class="info-group">
+                        <span class="info-label">Correo electrónico</span>
+                        <div class="info-value">juan.sanchez@empresa.com</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    <footer>
+        <img id="logoGov" src="\Sources\logoGOV.png" alt="Ejercito Nacional de Colombia"/>
+        <p id="TextFooter">&copy; 2025 Realizado por Kimberly Rincon & Cesar Diaz. Todos los derechos reservados.</p>    
+    </footer>
+    <!-- Modal de carga de recuperar Contraseña -->
+    <div id="modalRecuperar" class="modal">
+        <div class="modal-content" id="modalContent">
+            <div id="cargandoRecuperar" style="text-align:center; padding: 40px 0;">
+                <img src="/Sources/CargaEscudo.gif" alt="Cargando..." style="height:150px;">
+                <div style="margin-top:16px; font-size:1.1rem; color: black">Cerrando Sesión</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

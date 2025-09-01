@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usuarios</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="dashboard-container">
+    <header class="header">
+      <h1 class="header-title"></h1>
+      <div class="user-actions">
+        <button class="logout-btn" id="btnClose" onclick="logout()">Cerrar Sesión</button>
+      </div>
+    </header>
+          <aside class="sidebar">
+            <div class="user-profile" onclick="openProfileModal()">
+                    <div class="user-avatar">
+                        <img src="/Sources/perfilMilitar.jpeg" alt="Avatar de Usuario" />
+                    </div>
+                    <div id="nombreUsuario">
+                        <span>(Grado)<br></span>
+                        <span>Apellido 1 Apellido 2 <br>
+                        Nombre 1 Nombre 2</span>
+                    </div>     
+            </div>
+            <nav class="nav-menu" onmouseleave="disableHome()">
+                <div class="nav-item " id="home" onclick="window.location.href='/FrontEnd/HomePage/Dashboard/index.html'">
+                    <img src="/Sources/iconHome.png" alt="Icono de Inicio" style="width: 16px ;"/>
+                    <span>Inicio</span>
+                </div>
+                <div class="nav-item" id="registro" onclick="enableHome()">
+                    <img src="/Sources/iconRegistro.png" alt="Icono de Inicio" style="width: 16px;" />
+                    <span>Control de Acceso</span>
+                </div>
+                
+                <div id="divSubmenu" style="display: none;">
+                    <div class="nav-item" id="ingreso" onclick="redirection()">
+                        <img src="/Sources/iconIngreso.png" alt="Icono de Inicio" style="width: 16px; display: none;margin-left: 20px;" />
+                        <span>Ingreso</span>
+                    </div>
+                    <div class="nav-item" id="salida" onclick="redirection()">
+                        <img src="/Sources/iconSalida.png" alt="Icono de Inicio" style="width: 16px; display: none;margin-left: 20px;" />
+                        <span>Salida</span>
+                    </div>
+                </div>
+                <div class="nav-item" id="Usuarios" onclick="window.location.href='/FrontEnd/HomePage/Usuarios/index.html'">
+                    <img src="/Sources/iconUsuarios.png" alt="Icono de Inicio" style="width: 16px;"/>
+                    <span>Usuarios</span>
+                </div>
+                 
+                <div class="nav-item" id="Usuarios" onclick="window.location.href='/FrontEnd/HomePage/RegistrosHistorico/index.html'">
+                    <img src="/Sources/iconHistorico.png" alt="Icono de Inicio" style="width: 16px"/>
+                    <span>Historico</span>
+                </div>
+            </nav>
+        </aside>
+ 
+
+       <main class="main-content p-4">
+    <div id="DivFiltros">
+  <select id="filterGrado">
+    <option value="">Filtrar por Grado...</option>
+    <!-- Opciones cargadas por JS -->
+  </select>
+  <select id="filterBrigada">
+    <option value="">Filtrar por Brigada...</option>
+  </select>
+  <select id="filterUnidad">
+    <option value="">Filtrar por Unidad...</option>
+  </select>
+  <input type="text" 
+    id="searchCedula" 
+    class="input-filtro" 
+    placeholder="Buscar por Cédula" 
+    maxlength="10" 
+    pattern="[0-9]{8,10}" 
+    title="Ingrese entre 8 y 10 números" 
+    oninput="this.value = this.value.replace(/[^0-9]/g, '');">
+  <button class="btn-search" onclick="filterTable()">🔍</button>
+  <button class="btn-crear" onclick="openModal('create')">Crear Nuevo Usuario</button>
+</div>
+  <!-- Buscar por Cédula -->
+  <input 
+    type="text" 
+    id="searchCedula" 
+    class="input-filtro" 
+    placeholder="Buscar por Cédula" 
+    maxlength="10" 
+    pattern="[0-9]{8,10}" 
+    title="Ingrese entre 8 y 10 números" 
+    oninput="this.value = this.value.replace(/[^0-9]/g, '');"
+  >
+<!-- Lupa de búsqueda -->
+  <button id="btnSearch" class="btn-search" onclick="filterTable()">
+    🔍
+  </button>
+  <!-- Botón Crear alineado derecha -->
+  <button 
+    id="openCreateModal" 
+    onclick="openModal('create')" 
+    class="btn-crear"
+  >
+    Crear Nuevo Usuario
+  </button>
+</div>
+    <div class="table-container">
+        <table class="min-w-full border-collapse">
+        <thead class="bg-gray-200">
+            <tr>
+            <th class="border px-4 py-2">Cédula</th>
+            <th class="border px-4 py-2">Apellidos</th>
+            <th class="border px-4 py-2">Nombres</th>
+            <th class="border px-4 py-2">Grado</th>
+            <th class="border px-4 py-2">Brigada</th>
+            <th class="border px-4 py-2">Unidad</th>
+            <th class="border px-4 py-2">Correo</th>
+            <th class="border px-4 py-2">Acciones</th>
+            </tr>
+        </thead>
+        <tbody id="userTable" class="text-center"></tbody>
+        </table>
+  </div>
+</main>
+    <div class="modal" id="modalUsuario">
+      <div class="modal-content">
+        <div class="form-left">
+          <div class="modal-header" id="modalTitulo">Crear Usuario Militar</div>
+          <label>Cédula</label>
+          <input type="text" id="cedula" pattern="^[0-9]{8,10}$" required maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '');">
+          <label>Apellidos</label>
+          <input type="text" id="apellidos" pattern="^[A-Za-zÁÉÍÓÚÑáéíóúñ ]+$" required oninput="this.value = this.value.replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ ]/g, '');">
+          <label>Nombres</label>
+          <input type="text" id="nombres" pattern="^[A-Za-zÁÉÍÓÚÑáéíóúñ ]+$" required oninput="this.value = this.value.replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ ]/g, '');">
+          <label>Grado/Rango</label>
+          <input type="text" id="grado" list="grado-options" required oninput="filterOptions('grado')">
+          <datalist id="grado-options">
+            <option value="Soldado"></option>
+            <option value="Cabo"></option>
+            <option value="Sargento"></option>
+            <option value="Teniente"></option>
+            <option value="Capitán"></option>
+            <option value="Mayor"></option>
+            <option value="Coronel"></option>
+          </datalist>
+          <label>Brigada</label>
+          <input type="text" id="brigada" list="brigada-options" required oninput="filterOptions('brigada')">
+          <datalist id="brigada-options">
+            <option value="">Seleccione brigada...</option>
+
+          </datalist>
+          <label>Unidad Militar</label>
+          <input type="text" id="unidad" list="unidad-options" required oninput="filterOptions('unidad')">
+          <datalist id="unidad-options">
+            <option value="Unidad A"></option>
+            <option value="Unidad B"></option>
+            <option value="Unidad C"></option>
+          </datalist>
+          <label>Correo</label>
+          <input type="email" 
+                id="correo" 
+                name="correo"
+                required 
+                autocomplete="email" 
+                inputmode="email"
+                pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" 
+                title="Debe contener un formato válido: usuario@dominio.ext">
+        </div>
+        <div class="form-right" style="gap:15px">
+          <div class="photo-container" style="display: flex; flex-direction: column; justify-content: center; gap: 20px;">
+            <h2>Foto del Usuario</h2>
+            <input type="file" id="foto" accept=".png,.jpg,.jpeg">
+            <img id="preview" src="" style="max-width:100%; margin-top:10px; display:none;" >
+          </div>
+          <div class="modal-buttons">
+            <button class="btn btnGuardar " id="btnGuardar">Crear</button>
+            <button class="btn btnCancelar " id="btnCancelar">Cancelar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+</div>
+    <div class="modal-profile" id="profileModal">
+        <div class="modal-content-profile">     
+            <div class="modal-body-profile" style="display: flex; gap: 2rem;">      
+        <!--  Sección de foto de perfil -->
+                <div class="profile-photo">
+                    <img src="/Sources/perfilMilitar.jpeg" alt="Foto de perfil"/>
+                    <label for="uploadPhoto">
+                        <span>(Grado)<br></span> 
+                        APELLIDO1 APELLIDO2 <br>
+                        NOMBRE1 NOMBRE2 <br>
+                    </label>
+                </div>
+                <div class="profile-info" >
+                    <div class="insignias" style="display:flex; justify-content:start;gap:5px;padding-right:20px;">
+                        <div id="imgBrigada">
+                            <img src="/Sources//Brigadas/Primera_Brigada.png" alt="Brigada">
+                        </div>
+                        <div id="imgRango">
+                            <img src="/Sources//Rangos/General.png" alt="Rango">
+                        </div>
+                    </div>
+                    <div id="infoPersonal" style="display:flex; flex-direction: column; gap: 5px;">
+                        <div class="info-group">
+                        <span class="info-label">Brigada</span>
+                        <div class="info-value">Nombre Brigada</div>
+                    </div>
+                    <div class="info-group">
+                        <span class="info-label">Unidad</span>
+                        <div class="info-value">Nombre unidad</div>
+                    </div>  
+                    <div class="info-group">
+                        <span class="info-label">Correo electrónico</span>
+                        <div class="info-value">juan.sanchez@empresa.com</div>
+                    </div>
+                </div>  
+            </div>
+        </div>
+    </div>
+</div>
+
+    <div id="modalRecuperar" class="modal1">
+      <div class="modal-content1" id="modalContent">
+        <div id="cargandoRecuperar" style="text-align:center; padding: 40px 0;">
+          <img src="/Sources/CargaEscudo.gif" alt="Cargando..." style="height:150px;">
+          <div style="margin-top:16px; font-size:1.1rem; color: black">Cerrando Sesión</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <img id="logoGov" src="/Sources/logoGOV.png" alt="Ejercito Nacional de Colombia"/>
+    <p id="TextFooter">&copy; 2025 Realizado por Kimberly Rincon & Cesar Diaz. Todos los derechos reservados.</p>
+  </footer>
+</body>
+</html>

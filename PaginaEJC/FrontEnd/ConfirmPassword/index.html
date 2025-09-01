@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Recuperar Contraseña</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <div class="blur-panel-horizontal">
+      <div class="recovery-card">
+        <div class="logo-space" style="text-align:center; margin-bottom: 24px;">
+          <img id="EscudoEJCLogin" src="\Sources\logoEscudo.png" alt="Ejercito Nacional de Colombia">
+        </div>
+        <h1 style="margin-top: 50px;">¡Contraseña enviada!</h1>
+        <p style="text-align: center;; margin-bottom: 50px;">
+            Valide nuevamente su correo electonico.<br>
+            Alli se enviaran las nuevas credenciales de ingreso.
+          </p>
+          <form action="#" method="post">
+          
+            <div class="actions">
+              <button id="sendCode" class="button" type="submit">Volver al inicio</button>
+            </div>
+        </form>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <img id="logoGov" src="\Sources\logoGOV.png" alt="Ejercito Nacional de Colombia"/>
+    <p id="TextFooter">&copy; 2025 Realizado por Kimberly Rincon & Cesar Diaz. Todos los derechos reservados.</p>    
+  </footer>
+
+  <!-- Modal de carga de recuperar Contraseña -->
+  <div id="modalRecuperar" class="modal">
+    <div class="modal-content" id="modalContent">
+      <div id="cargandoRecuperar" style="text-align:center; padding: 40px 0;">
+        <img src="/Sources/CargaEscudo.gif" alt="Cargando..." style="height:150px;">
+        <div style="margin-top:16px; font-size:1.1rem; color: black">Regresando al inicio...</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

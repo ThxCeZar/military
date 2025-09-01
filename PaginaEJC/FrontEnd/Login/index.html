@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  
+  <main>
+    <div class="blur-panel">
+      <div class="">
+        <img id="EscudoEJCLogin" src="\Sources\logoEscudo.png" alt="Ejercito Nacional de Colombia"/>
+      </div>
+      <form id ="loginForm" class="card" action="#" method="post" autocomplete="on">
+        <div>
+          
+          <div class="logo-space">
+            
+          </div>
+
+          <h1>Iniciar Sesión</h1>
+
+          <input id="documento" name="documento" type="text" placeholder="Documento de identidad"
+            required autocomplete="off" inputmode="numeric" pattern="^\d{1,10}$"
+            minlength="8" maxlength="10" title="Solo números, entr 8 y 10 dígitos"
+            oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0,10);" />
+
+            
+          <input id="password" name="password" type="password" placeholder="Contraseña"
+                 required autocomplete="current-password" />
+
+          <div class="row">
+            <label class="switch">
+              <input type="checkbox" name="remember">
+              <span class="slider"></span>
+              Recordarme
+            </label>
+            <a id="RecoveryPassword" href="#">¿Olvidaste tu contraseña?</a>
+          </div>
+
+          <div class="actions">
+            <button class="button" id="entrar" type="submit">Entrar</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+  <footer>
+    <img id="logoGov" src="\Sources\logoGOV.png" alt="Ejercito Nacional de Colombia"/>
+    <p id="TextFooter">&copy; 2025 Realizado por Kimberly Rincon & Cesar Diaz. Todos los derechos reservados.</p>    
+  </footer>
+
+
+<!-- Modal de carga de recuperar Contraseña -->
+  <div id="modalRecuperar" class="modal">
+    <div class="modal-content" id="modalContent">
+      <div id="cargandoRecuperar" style="text-align:center; padding: 40px 0;">
+        <img src="/Sources/CargaEscudo.gif" alt="Cargando..." style="height:150px;">
+        <div style="margin-top:16px; font-size:1.1rem; color: black">Cargando, por favor espere...</div>
+      </div>
+    </div>
+  </div>
+
+
+</body>
+</html>

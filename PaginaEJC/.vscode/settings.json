@@ -1,0 +1,92 @@
+{
+    "folder-color.pathColors": [
+        {
+            "folderPath": "PaginaEJC\\.vscode\\",
+            "color": "foldercolorizer.color_ff0000"
+        },
+        {
+            "folderPath": "PaginaEJC\\BackEnd\\",
+            "color": "foldercolorizer.color_0000ff"
+        },
+        {
+            "folderPath": "PaginaEJC\\DataConection\\",
+            "color": "foldercolorizer.color_33ccff"
+        },
+        {
+            "folderPath": "PaginaEJC\\FrontEnd\\",
+            "color": "foldercolorizer.color_ff6600"
+        },
+        {
+            "folderPath": "PaginaEJC\\node_modules\\",
+            "color": "foldercolorizer.color_336600"
+        },
+        {
+            "folderPath": "PaginaEJC\\Sources\\",
+            "color": "foldercolorizer.color_ffcccc"
+        },
+        {
+            "folderPath": "PaginaEJC\\.env\\",
+            "color": "foldercolorizer.color_ff0000"
+        },
+        {
+            "folderPath": "PaginaEJC\\package-lock.json\\",
+            "color": "foldercolorizer.color_ff0000"
+        },
+        {
+            "folderPath": "PaginaEJC\\package.json\\",
+            "color": "foldercolorizer.color_ff0000"
+        },
+        {
+            "folderPath": "PaginaEJC\\FrontEnd\\HomePage\\Dashboard\\",
+            "color": "foldercolorizer.color_cccc99"
+        },
+        {
+            "folderPath": "PaginaEJC\\FrontEnd\\HomePage\\Evento\\",
+            "color": "foldercolorizer.color_cccc99"
+        },
+        {
+            "folderPath": "PaginaEJC\\FrontEnd\\HomePage\\RegistroIngreso\\",
+            "color": "foldercolorizer.color_cccc99"
+        },
+        {
+            "folderPath": "PaginaEJC\\FrontEnd\\HomePage\\RegistrosHistorico\\",
+            "color": "foldercolorizer.color_cccc99"
+        },
+        {
+            "folderPath": "PaginaEJC\\FrontEnd\\HomePage\\Usuarios\\",
+            "color": "foldercolorizer.color_cccc99"
+        },
+        {
+            "folderPath": "PaginaEJC\\FrontEnd\\HomePage\\RegistroIngreso\\civiles\\",
+            "color": "foldercolorizer.color_6633ff"
+        },
+        {
+            "folderPath": "PaginaEJC\\FrontEnd\\HomePage\\RegistroIngreso\\militares\\",
+            "color": "foldercolorizer.color_6633ff"
+        },
+        {
+            "folderPath": "PaginaEJC\\FrontEnd\\HomePage\\RegistroIngreso\\Redireccion\\",
+            "color": "foldercolorizer.color_6633ff"
+        },
+        {
+            "folderPath": "PaginaEJC\\FrontEnd\\HomePage\\RegistroIngreso\\verRegistro\\",
+            "color": "foldercolorizer.color_6633ff"
+        },
+        {
+            "folderPath": "PaginaEJC\\FrontEnd\\HomePage\\RegistroIngreso\\militares\\Ingreso\\",
+            "color": "foldercolorizer.color_00ccff"
+        },
+        {
+            "folderPath": "PaginaEJC\\FrontEnd\\HomePage\\RegistroIngreso\\militares\\Salida\\",
+            "color": "foldercolorizer.color_00ccff"
+        },
+        {
+            "folderPath": "PaginaEJC\\FrontEnd\\HomePage\\RegistroIngreso\\civiles\\Ingreso\\",
+            "color": "foldercolorizer.color_00ccff"
+        },
+        {
+            "folderPath": "PaginaEJC\\FrontEnd\\HomePage\\RegistroIngreso\\civiles\\Salida\\",
+            "color": "foldercolorizer.color_00ccff"
+        }
+    ]
+}
